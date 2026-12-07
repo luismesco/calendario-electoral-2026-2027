@@ -1,13 +1,24 @@
 const views = [...document.querySelectorAll('.view')];
 const links = [...document.querySelectorAll('.navigation a')];
+const paragraphView = document.querySelector('#parrafo-propuesto');
+const deckView = document.querySelector('#fichas');
+const sectionLinks = [...document.querySelectorAll('.section-navigation a')];
 
 function showView() {
+  const showParagraph = location.hash === '#parrafo-propuesto';
   const active = views.find(view => '#' + view.id === location.hash) ?? views[0];
   for (const view of views) view.hidden = view !== active;
+  paragraphView.hidden = !showParagraph;
+  deckView.hidden = showParagraph;
 
   for (const link of links) {
     if (link.hash === '#' + active.id) link.setAttribute('aria-current', 'true');
     else link.removeAttribute('aria-current');
+  }
+  for (const link of sectionLinks) {
+    if (link.hash === (showParagraph ? '#parrafo-propuesto' : '#sentencias')) {
+      link.setAttribute('aria-current', 'true');
+    } else link.removeAttribute('aria-current');
   }
 }
 
@@ -17,7 +28,8 @@ for (const link of document.querySelectorAll('a[href^="#"]')) {
     event.preventDefault();
     if (location.hash !== link.hash) history.pushState(null, '', link.hash);
     showView();
-    links.find(tab => tab.hash === link.hash)?.focus({ preventScroll: true });
+    const navigation = link.closest('.navigation') ? links : sectionLinks;
+    navigation.find(tab => tab.hash === link.hash)?.focus({ preventScroll: true });
   });
 }
 
@@ -45,7 +57,11 @@ for (const deck of document.querySelectorAll('.deck')) {
 
   previous.addEventListener('click', () => { current -= 1; showItem(); });
   next.addEventListener('click', () => { current += 1; showItem(); });
-  filter?.addEventListener('change', () => {
+  document.querySelector('#resumen a[href="#sentencias"]').addEventListener('click', () => {
+    filter.value = 'todos';
+    filter.dispatchEvent(new Event('change'));
+  });
+  filter.addEventListener('change', () => {
     visibleItems = filter.value === 'todos'
       ? items
       : items.filter(item => item.dataset.category === filter.value);
