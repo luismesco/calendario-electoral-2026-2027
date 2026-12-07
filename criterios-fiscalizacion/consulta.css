@@ -291,3 +291,7 @@ blockquote { margin-block: .35rem .55rem; }
   #parrafo-propuesto .draft { line-height: 1.26; }
   #parrafo-propuesto .copy-row { margin-top: .15rem; }
 }
+@media (max-width: 26rem) and (max-height: 41rem) {
+  #parrafo-propuesto .copy-row { margin-top: 0; }
+  #parrafo-propuesto .draft { margin-block: .27rem; }
+}
