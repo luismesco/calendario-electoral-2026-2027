@@ -252,3 +252,12 @@ blockquote { margin-block: .35rem .55rem; }
   .panel { padding-block: .3rem; }
   .section-navigation { margin-bottom: .17rem; }
 }
+.timeline-note { color: var(--muted); font-size: .73rem; }
+.timeline h3 span { color: var(--muted); font-size: .7em; margin-inline-start: .25rem; white-space: nowrap; }
+@media (max-width: 21rem) and (max-height: 38rem) {
+  .timeline h3, .timeline strong { font-size: .75rem; }
+  .timeline p, .timeline-note { font-size: .7rem; }
+}
+@media (max-height: 26rem) and (min-width: 36rem) {
+  .timeline h3 span { display: block; margin-inline-start: 0; }
+}
