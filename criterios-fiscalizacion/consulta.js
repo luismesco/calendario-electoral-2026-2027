@@ -12,7 +12,7 @@ function showView() {
   deckView.hidden = showParagraph;
 
   for (const link of links) {
-    if (link.hash === '#' + active.id) link.setAttribute('aria-current', 'true');
+    if (link.hash === '#' + active.id || (active.id === 'cobertura' && link.hash === '#resumen')) link.setAttribute('aria-current', 'true');
     else link.removeAttribute('aria-current');
   }
   for (const link of sectionLinks) {
@@ -59,7 +59,9 @@ for (const deck of document.querySelectorAll('.deck')) {
   next.addEventListener('click', () => { current += 1; showItem(); });
   document.querySelector('#resumen a[href="#sentencias"]').addEventListener('click', () => {
     filter.value = 'todos';
-    filter.dispatchEvent(new Event('change'));
+    visibleItems = items;
+    current = items.findIndex(item => item.hasAttribute('data-principal'));
+    showItem();
   });
   filter.addEventListener('change', () => {
     visibleItems = filter.value === 'todos'

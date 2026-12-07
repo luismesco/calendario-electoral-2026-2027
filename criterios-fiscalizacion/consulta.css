@@ -261,3 +261,15 @@ blockquote { margin-block: .35rem .55rem; }
 @media (max-height: 26rem) and (min-width: 36rem) {
   .timeline h3 span { display: block; margin-inline-start: 0; }
 }
+
+#cobertura .annotation + .annotation { margin-top: .5rem; }
+#cobertura .text-link { margin-right: .65rem; }
+@media (max-width: 21rem) and (max-height: 38rem) {
+  #cobertura .annotation + .annotation { margin-top: .3rem; }
+  #cobertura .text-link, #resumen .text-link { min-height: 1.7rem; }
+}
+
+.timeline li:last-child > strong { font-size: .65rem; }
+@media (max-height: 26rem) and (min-width: 36rem) {
+  .timeline { grid-template-columns: repeat(6,minmax(0,1fr)); }
+}
